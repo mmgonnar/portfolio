@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { BriefData, FeatureKey } from '../types/type';
+import { pruneUnavailableFeatures } from '../utils/features';
 import { getFlow, StepId } from '../utils/flow';
 
 interface BriefState {
@@ -58,9 +59,13 @@ export const useBriefStore = create<BriefState>()(
       lastStepId: 'intro',
       isStepValid: false,
 
+      // pruneUnavailableFeatures corre en cada cambio, no solo al tocar el tipo
+      // de proyecto: es el unico sitio por el que pasa toda escritura, asi que
+      // no hay forma de que formData quede con una feature que su tipo no
+      // ofrece. Sin cambios devuelve el mismo objeto.
       updateField: (field, value) =>
         set(state => ({
-          formData: { ...state.formData, [field]: value },
+          formData: pruneUnavailableFeatures({ ...state.formData, [field]: value }),
         })),
 
       setFiles: files => set({ files }),
@@ -158,6 +163,14 @@ export const useBriefStore = create<BriefState>()(
             budget: '',
           },
         } as BriefState;
+      },
+      // El borrador se poda al rehidratar igual que al escribir: un borrador
+      // guardado antes de esta regla, o guardado y luego cambiado de tipo en
+      // otra pestana, no debe volver con features que ya no aplican.
+      merge: (persisted, current) => {
+        const merged = { ...current, ...((persisted ?? {}) as Partial<BriefState>) } as BriefState;
+
+        return { ...merged, formData: pruneUnavailableFeatures(merged.formData) };
       },
       // Los File no se pueden serializar, por eso quedan fuera.
       // Al llegar a 'success' se guarda un borrador vacio en vez del enviado:
