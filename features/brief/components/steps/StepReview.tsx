@@ -150,9 +150,13 @@ export const StepReview = () => {
               <DataItem
                 label={t('brief.steps.style.styleDescription')}
                 value={
-                  formData.visualStyle
-                    ? t(`brief.steps.style.options.${formData.visualStyle}.title`)
-                    : undefined
+                  // Con 'other' se muestra lo que el cliente escribio: el
+                  // titulo de la tarjeta no dice nada del estilo que busca.
+                  formData.visualStyle === 'other'
+                    ? formData.visualStyleOther
+                    : formData.visualStyle
+                      ? t(`brief.steps.style.options.${formData.visualStyle}.title`)
+                      : undefined
                 }
               />
               <DataItem

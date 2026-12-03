@@ -38,6 +38,7 @@ const INITIAL_FORM_DATA: BriefData = {
   designLink: '',
   wantsDesignQuote: false,
   visualStyle: '',
+  visualStyleOther: '',
   visualReferences: '',
   brandColors: '',
   brandAssetsReady: false,

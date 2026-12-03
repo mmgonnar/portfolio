@@ -90,6 +90,8 @@ export const enTranslations = {
       error_url_required: 'Add the URL of your current site so I can review it',
       error_phone_numbers_only: 'Please, add just numbers',
       error_phone_too_short: 'Phone number is too short',
+      error_style_other_required: 'Describe the style you are after',
+      error_style_other_long: 'Please keep it under 200 characters',
     },
   },
   toast: {
@@ -253,7 +255,10 @@ export const enTranslations = {
           brutalist: { title: 'Brutalist', desc: 'Bold, high contrast, raw edges' },
           darkLuxury: { title: 'Luxury', desc: 'Moody, deep tones, gold accents' },
           modern: { title: 'Modern', desc: 'Sleek, futuristic, gradients' },
+          other: { title: 'Other', desc: 'None of these, tell me what you have in mind' },
         },
+        otherLabel: 'Describe the style you are after',
+        otherPlaceholder: 'Retro, bright colours, playful illustrations...',
       },
       budget: {
         title: "What's your budget range?",
@@ -417,6 +422,8 @@ export const esTranslations = {
       error_url_required: 'Agrega la URL de tu sitio actual para que pueda revisarlo',
       error_phone_numbers_only: 'Por favor, ingresa solo numeros',
       error_phone_too_short: 'Ingresa mínimo 10 digitos',
+      error_style_other_required: 'Describe el estilo que buscas',
+      error_style_other_long: 'Por favor, no pases de 200 caracteres',
     },
   },
   toast: {
@@ -584,7 +591,10 @@ export const esTranslations = {
           brutalist: { title: 'Brutalista', desc: 'Audaz, alto contraste, bordes crudos' },
           darkLuxury: { title: 'Lujoso', desc: 'Atmosférico, tonos profundos, acentos dorados' },
           modern: { title: 'moderno', desc: 'Fulido, futurista, degradados' },
+          other: { title: 'Otro', desc: 'Ninguno de estos, cuéntame qué tienes en mente' },
         },
+        otherLabel: 'Describe el estilo que buscas',
+        otherPlaceholder: 'Retro, colores vivos, ilustraciones divertidas...',
       },
       budget: {
         title: '¿Cuál es tu rango de presupuesto?',
