@@ -25,7 +25,7 @@ export const StepReferences = () => {
   const {
     watch,
     setValue,
-    formState: { isValid },
+    formState: { isValid, errors },
   } = useForm<StepSixSchema>({
     resolver: zodResolver(stepSixSchema),
     defaultValues: {
@@ -60,9 +60,18 @@ export const StepReferences = () => {
   const otherStyle = watch('visualStyleOther') ?? '';
   const isOtherStyle = selectedStyle === 'other';
 
+  // Elegir la tarjeta no es un error todavia: el campo nace vacio y el aviso
+  // solo aparece cuando el cliente ya escribio en el y lo dejo invalido.
+  const [hasTypedOtherStyle, setHasTypedOtherStyle] = useState(false);
+  const otherStyleError =
+    hasTypedOtherStyle && errors.visualStyleOther?.message
+      ? t(errors.visualStyleOther.message)
+      : undefined;
+
   // El texto se conserva al cambiar de tarjeta: volver a Otro no obliga a
   // reescribirlo, y el envio solo lo lee cuando 'other' sigue elegido.
   const updateOtherStyle = (value: string) => {
+    setHasTypedOtherStyle(true);
     setValue('visualStyleOther', value, { shouldValidate: true, shouldDirty: true });
     updateField('visualStyleOther', value);
   };
@@ -111,6 +120,7 @@ export const StepReferences = () => {
             placeholder={t('brief.steps.style.otherPlaceholder')}
             value={otherStyle}
             maxLength={VISUAL_STYLE_OTHER_MAX}
+            error={otherStyleError}
             onChange={e => updateOtherStyle(e.target.value)}
           />
         </div>
