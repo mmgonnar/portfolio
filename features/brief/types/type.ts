@@ -24,7 +24,7 @@ export type FeatureKey =
  */
 export type DesignStatus = '' | 'ready' | 'brand_kit' | 'none';
 
-export type BudgetKey = 'r1' | 'r2' | 'r3' | 'r4' | '';
+export type BudgetKey = 'r1' | 'r2' | 'r3' | 'r4' | 'r5' | '';
 
 export type TimelineKey = 'asap' | 'one_month' | 'two_three_months' | 'flexible' | '';
 
@@ -59,6 +59,12 @@ export interface BriefData {
 
   // Estilo, solo cuando designStatus lo pide
   visualStyle: string;
+  /**
+   * Lo que el cliente escribio cuando eligio 'other'. Se guarda aparte de
+   * visualStyle para que un borrador retomado vuelva con la tarjeta Otro
+   * marcada y su texto intacto, en vez de con el texto ocupando la clave.
+   */
+  visualStyleOther?: string;
   visualReferences?: string;
 
   // Presupuesto y tiempos

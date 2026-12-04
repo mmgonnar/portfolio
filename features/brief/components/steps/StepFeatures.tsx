@@ -5,24 +5,20 @@ import { useBriefStore } from '../../store/useBriefStore';
 import { OptionCard } from '@/features/ui/components/OptionCard';
 import { StepHeader } from '@/features/ui/components/step-header';
 import BriefContainer from '../ui/brief-container';
-import { FeatureKey } from '../../types/type';
-
-const FEATURE_KEYS: FeatureKey[] = [
-  'auth',
-  'admin_dashboard',
-  'forms_emails',
-  'database',
-  'integrations',
-  'seo',
-  'multi_language',
-  'deployment',
-];
+import { getAvailableFeatures } from '../../utils/features';
 
 export const StepFeatures = () => {
   const { t } = useTranslation();
   const { formData, toggleFeature, setStepValid } = useBriefStore();
 
   const selectedFeatures = useMemo(() => formData.features || [], [formData.features]);
+
+  // Solo lo que el tipo de proyecto ofrece. El store ya quito del borrador lo
+  // que dejo de aplicar, asi que nada seleccionado queda fuera de esta lista.
+  const availableFeatures = useMemo(
+    () => getAvailableFeatures(formData.projectType),
+    [formData.projectType],
+  );
 
   useEffect(() => {
     setStepValid(selectedFeatures.length > 0);
@@ -36,7 +32,7 @@ export const StepFeatures = () => {
       />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {FEATURE_KEYS.map(key => (
+        {availableFeatures.map(key => (
           <OptionCard
             key={key}
             title={t(`brief.steps.features.options.${key}.title`)}

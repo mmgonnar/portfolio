@@ -63,19 +63,36 @@ export const stepFiveSchema = z.object({
 
 export type StepFiveSchema = z.infer<typeof stepFiveSchema>;
 
-export const stepSixSchema = z.object({
-  visualStyle: z.string().min(1).optional(),
-  visualReferences: z.string().refine(
-    val => {
-      if (!val) return false;
-      const urls = val
-        .split(',')
-        .map(u => u.trim())
-        .filter(u => u);
-      return urls.length > 0 && urls.every(u => u.startsWith('http'));
-    },
-    { message: 'form.errors.error_invalid_url' },
-  ),
-});
+/** Lo que cabe en una descripcion de estilo escrita a mano. */
+export const VISUAL_STYLE_OTHER_MAX = 200;
+
+export const stepSixSchema = z
+  .object({
+    visualStyle: z.string().min(1).optional(),
+    visualStyleOther: z
+      .string()
+      .refine(val => val.trim().length <= VISUAL_STYLE_OTHER_MAX, {
+        message: 'form.errors.error_style_other_long',
+      })
+      .optional()
+      .or(z.literal('')),
+    visualReferences: z.string().refine(
+      val => {
+        if (!val) return false;
+        const urls = val
+          .split(',')
+          .map(u => u.trim())
+          .filter(u => u);
+        return urls.length > 0 && urls.every(u => u.startsWith('http'));
+      },
+      { message: 'form.errors.error_invalid_url' },
+    ),
+  })
+  // El texto solo es obligatorio mientras 'other' este elegido: con cualquiera
+  // de los otros seis el campo ni se muestra, y exigirlo bloquearia el paso.
+  .refine(data => data.visualStyle !== 'other' || (data.visualStyleOther ?? '').trim().length > 0, {
+    message: 'form.errors.error_style_other_required',
+    path: ['visualStyleOther'],
+  });
 
 export type StepSixSchema = z.infer<typeof stepSixSchema>;

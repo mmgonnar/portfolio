@@ -8,14 +8,15 @@ import { Trash2, Plus } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useFormSync } from '@/hooks/useFormSync';
-import { stepSixSchema, StepSixSchema } from '../../utils/validation';
+import { stepSixSchema, StepSixSchema, VISUAL_STYLE_OTHER_MAX } from '../../utils/validation';
 import { OptionCard } from '@/features/ui/components/OptionCard';
 
 export const StepReferences = () => {
   const { t } = useTranslation();
   const { formData, updateField, setStepValid } = useBriefStore();
 
-  const styles = ['minimal', 'luxury', 'editorial', 'brutalist', 'darkLuxury', 'modern'];
+  // 'other' va al final: es la salida para quien no se ve en ninguno de los seis.
+  const styles = ['minimal', 'luxury', 'editorial', 'brutalist', 'darkLuxury', 'modern', 'other'];
 
   // --- Lógica de Enlaces Multinivel ---
   const initialLinks = formData.visualReferences ? formData.visualReferences.split(',') : [''];
@@ -24,11 +25,12 @@ export const StepReferences = () => {
   const {
     watch,
     setValue,
-    formState: { isValid },
+    formState: { isValid, errors },
   } = useForm<StepSixSchema>({
     resolver: zodResolver(stepSixSchema),
     defaultValues: {
       visualStyle: formData.visualStyle,
+      visualStyleOther: formData.visualStyleOther,
       visualReferences: formData.visualReferences,
     },
     mode: 'onChange',
@@ -55,6 +57,24 @@ export const StepReferences = () => {
   }, [isValid, setStepValid]);
 
   const selectedStyle = watch('visualStyle');
+  const otherStyle = watch('visualStyleOther') ?? '';
+  const isOtherStyle = selectedStyle === 'other';
+
+  // Elegir la tarjeta no es un error todavia: el campo nace vacio y el aviso
+  // solo aparece cuando el cliente ya escribio en el y lo dejo invalido.
+  const [hasTypedOtherStyle, setHasTypedOtherStyle] = useState(false);
+  const otherStyleError =
+    hasTypedOtherStyle && errors.visualStyleOther?.message
+      ? t(errors.visualStyleOther.message)
+      : undefined;
+
+  // El texto se conserva al cambiar de tarjeta: volver a Otro no obliga a
+  // reescribirlo, y el envio solo lo lee cuando 'other' sigue elegido.
+  const updateOtherStyle = (value: string) => {
+    setHasTypedOtherStyle(true);
+    setValue('visualStyleOther', value, { shouldValidate: true, shouldDirty: true });
+    updateField('visualStyleOther', value);
+  };
 
   const updateLink = (idx: number, value: string) => {
     const newLinks = [...links];
@@ -92,6 +112,19 @@ export const StepReferences = () => {
           />
         ))}
       </div>
+
+      {isOtherStyle && (
+        <div className="animate-in fade-in slide-in-from-left-2">
+          <BriefInput
+            label={t('brief.steps.style.otherLabel')}
+            placeholder={t('brief.steps.style.otherPlaceholder')}
+            value={otherStyle}
+            maxLength={VISUAL_STYLE_OTHER_MAX}
+            error={otherStyleError}
+            onChange={e => updateOtherStyle(e.target.value)}
+          />
+        </div>
+      )}
 
       {/* Sección de Referencias (Links) */}
       <div className="flex flex-col gap-6 border-t-2 border-black/5 pt-8">

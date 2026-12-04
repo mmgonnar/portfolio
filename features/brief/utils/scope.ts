@@ -5,7 +5,7 @@ export type Currency = 'MXN' | 'USD';
 
 /**
  * Los precios y pesos de este módulo salen de la nota de bóveda:
- *   ~/Library/Mobile Documents/com~apple~CloudDocs/Obsidian/Personal/
+ *   ~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Personal/
  *     02-Areas/Freelance/Precios y servicios.md
  *
  * Si esa nota cambia, este archivo cambia con ella: es la única copia que el
@@ -36,6 +36,24 @@ export const DESIGN_QUOTE_WEIGHT = 2;
 
 const LEVEL_THRESHOLDS = { basic: 4, medium: 9 } as const;
 
+/**
+ * El piso del alcance segun el tipo de proyecto. Solo una landing puede salir
+ * basica: un sitio, un rediseno o un proyecto a medida arrancan en medio
+ * aunque pesen poco, y una app o un panel arrancan en avanzado. El peso sigue
+ * pudiendo subir el nivel, nunca bajarlo de aqui.
+ */
+export const PROJECT_TYPE_MIN_LEVEL: Record<Exclude<ProjectType, ''>, ScopeLevel> = {
+  landing: 'basic',
+  website: 'medium',
+  redesign: 'medium',
+  other: 'medium',
+  web_app: 'advanced',
+  dashboard: 'advanced',
+};
+
+/** De menor a mayor, para poder comparar dos niveles. */
+const LEVEL_ORDER: ScopeLevel[] = ['basic', 'medium', 'advanced'];
+
 /** Dónde arranca el slider según el alcance. Los rangos nunca se ocultan. */
 export const LEVEL_FLOOR: Record<ScopeLevel, BudgetKey> = {
   basic: 'r1',
@@ -44,8 +62,8 @@ export const LEVEL_FLOOR: Record<ScopeLevel, BudgetKey> = {
 };
 
 export const STARTS_FROM: Record<Currency, Record<ScopeLevel, string>> = {
-  MXN: { basic: '$8,000 MXN', medium: '$15,000 MXN', advanced: '$40,000 MXN' },
-  USD: { basic: '$500 USD', medium: '$1,200 USD', advanced: '$3,000 USD' },
+  MXN: { basic: '$8,000 MXN', medium: '$12,000 MXN', advanced: '$30,000 MXN' },
+  USD: { basic: '$500 USD', medium: '$1,000 USD', advanced: '$2,500 USD' },
 };
 
 interface BudgetBand {
@@ -57,16 +75,18 @@ interface BudgetBand {
 
 export const BUDGET_BANDS: Record<Currency, BudgetBand[]> = {
   MXN: [
-    { value: 'r1', short: '<15K', max: '$15,000' },
-    { value: 'r2', short: '15-40K', min: '$15,000', max: '$40,000' },
-    { value: 'r3', short: '40-80K', min: '$40,000', max: '$80,000' },
-    { value: 'r4', short: '80K+', min: '$80,000' },
+    { value: 'r1', short: '<12K', max: '$12,000' },
+    { value: 'r2', short: '12-25K', min: '$12,000', max: '$25,000' },
+    { value: 'r3', short: '25-40K', min: '$25,000', max: '$40,000' },
+    { value: 'r4', short: '40-80K', min: '$40,000', max: '$80,000' },
+    { value: 'r5', short: '80K+', min: '$80,000' },
   ],
   USD: [
-    { value: 'r1', short: '<1.2K', max: '$1,200' },
-    { value: 'r2', short: '1.2-3K', min: '$1,200', max: '$3,000' },
-    { value: 'r3', short: '3-6K', min: '$3,000', max: '$6,000' },
-    { value: 'r4', short: '6K+', min: '$6,000' },
+    { value: 'r1', short: '<1K', max: '$1,000' },
+    { value: 'r2', short: '1-2K', min: '$1,000', max: '$2,000' },
+    { value: 'r3', short: '2-3K', min: '$2,000', max: '$3,000' },
+    { value: 'r4', short: '3-6K', min: '$3,000', max: '$6,000' },
+    { value: 'r5', short: '6K+', min: '$6,000' },
   ],
 };
 
@@ -144,9 +164,21 @@ export const getScopeDrivers = (
   ];
 };
 
+/**
+ * El nivel es el mayor de los dos: el que da el peso y el piso del tipo de
+ * proyecto. El peso que devuelve es el mismo de siempre, el piso no lo toca.
+ */
 export const getScope = (formData: ScopeInput) => {
   const weight = getScopeWeight(formData);
-  return { weight, level: getScopeLevel(weight) };
+  const byWeight = getScopeLevel(weight);
+
+  // Sin tipo elegido todavia no hay piso que aplicar: manda el peso.
+  if (formData.projectType === '') return { weight, level: byWeight };
+
+  const floor = PROJECT_TYPE_MIN_LEVEL[formData.projectType];
+  const level = LEVEL_ORDER.indexOf(floor) > LEVEL_ORDER.indexOf(byWeight) ? floor : byWeight;
+
+  return { weight, level };
 };
 
 /**
