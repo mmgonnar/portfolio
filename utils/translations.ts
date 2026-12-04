@@ -55,43 +55,9 @@ export const enTranslations = {
     title: 'Featured Projects',
     description:
       'Web development projects I built end to end, from the backend to the interface. Each one solved a concrete problem.',
-    projectDescription: {
-      classaid:
-        'Educational platform to optimize class management, attendance tracking, and teacher workflow efficiency.',
-      around:
-        'Interactive social network for sharing locations through a dynamic content management system.',
-      highschool:
-        'Modern institutional website for High School No. 4, optimizing academic communication and information delivery.',
-      portfolio:
-        'A high-performance distributed system combining a Next.js 15 frontend with a Python-based FastAPI backend and Supabase cloud storage.',
-    },
     checkSite: 'Check Site',
     architecture: 'Architecture',
     technicalDetails: 'Technical Details',
-    projectTitle: {
-      classAid: 'ClassAid',
-      around: 'Web Project Around Us',
-      highschool: "'Pablo Neruda' Highschool No. 4",
-      portfolio: 'Portfolio UI',
-    },
-    features: {
-      classaid: {
-        f1: 'Next.js 14 and MongoDB Atlas architecture for scalable data management.',
-        f2: 'Responsive Tailwind CSS interface with advanced loading states and modular logic.',
-      },
-      around: {
-        f1: 'React 19 and Node.js stack featuring secure JWT token-based authentication.',
-        f2: 'Optimized Vite frontend with protected routes and integrated data validation.',
-      },
-      highschool: {
-        f1: 'Feature-based architecture using Next.js 15, React 19, and robust TypeScript integration.',
-        f2: 'Modular interface with Shadcn UI, reusable components, and mobile-first responsive design.',
-      },
-      portfolio: {
-        f1: 'Distributed architecture: Next.js 15 frontend integrated with a Python (FastAPI) backend.',
-        f2: 'Scalable ecosystem featuring multi-language i18n, strict TypeScript typing and Supabase persistence.',
-      },
-    },
   },
 
   contact: {
@@ -124,6 +90,8 @@ export const enTranslations = {
       error_url_required: 'Add the URL of your current site so I can review it',
       error_phone_numbers_only: 'Please, add just numbers',
       error_phone_too_short: 'Phone number is too short',
+      error_style_other_required: 'Please describe the style to continue',
+      error_style_other_long: 'Please keep it under 200 characters',
     },
   },
   toast: {
@@ -287,7 +255,10 @@ export const enTranslations = {
           brutalist: { title: 'Brutalist', desc: 'Bold, high contrast, raw edges' },
           darkLuxury: { title: 'Luxury', desc: 'Moody, deep tones, gold accents' },
           modern: { title: 'Modern', desc: 'Sleek, futuristic, gradients' },
+          other: { title: 'Other', desc: 'None of these, tell me what you have in mind' },
         },
+        otherLabel: 'Describe the style you are after',
+        otherPlaceholder: 'Retro, bright colours, playful illustrations...',
       },
       budget: {
         title: "What's your budget range?",
@@ -301,7 +272,7 @@ export const enTranslations = {
             medium: 'Your project has a medium scope',
             advanced: 'Your project has an advanced scope',
           },
-          body: "Based on your choices, projects like yours usually start from {{amount}}. This is a reference, not a quote: we'll set the final price together once I review your brief.",
+          body: "Based on your choices, projects like yours usually start from {{amount}}. This is a reference, not a quote: the final price depends on the complexity of your project, and I'll send it to you once I review your brief.",
           drivers: 'What drives it most:',
           designDriver: 'UI/UX design (additional)',
           rushDriver: 'Rush delivery',
@@ -417,43 +388,9 @@ export const esTranslations = {
     title: 'Proyectos Destacados',
     description:
       'Proyectos de desarrollo web que construí de punta a punta, del backend a la interfaz. Cada uno resolvió un problema concreto.',
-    projectDescription: {
-      classaid:
-        'Plataforma educativa para optimizar la gestión de clases, asistencia y seguimiento del progreso docente.',
-      around:
-        'Red social interactiva para compartir locaciones mediante un sistema de contenido dinámico.',
-      highschool:
-        'Sitio institucional moderno para la Preparatoria No. 4, optimizando la comunicación y difusión académica.',
-      portfolio:
-        'Sistema distribuido de alto rendimiento que combina un frontend en Next.js 15 con un backend en Python (FastAPI) y almacenamiento en Supabase.',
-    },
     checkSite: 'Visitar Sitio',
     architecture: 'Arquitectura',
     technicalDetails: 'Detalles Técnicos',
-    projectTitle: {
-      classAid: 'ClassAid',
-      around: 'Proyecto Web Around Us',
-      highschool: "Preparatoria No.4 'Pablo Neruda'",
-      portfolio: 'Portafolio UI',
-    },
-    features: {
-      classaid: {
-        f1: 'Arquitectura Fullstack con Next.js 14 y MongoDB Atlas para una gestión de datos escalable.',
-        f2: 'Interfaz responsiva en Tailwind CSS con estados de carga optimizados y lógica modular.',
-      },
-      around: {
-        f1: 'Stack React 19 y Node.js con autenticación segura mediante tokens JWT.',
-        f2: 'Frontend optimizado con Vite, rutas protegidas y validación de datos integrada.',
-      },
-      highschool: {
-        f1: 'Arquitectura basada en features utilizando Next.js 15, React 19 y TypeScript.',
-        f2: 'Interfaz modular con Shadcn UI, componentes reutilizables y diseño mobile-first responsivo.',
-      },
-      portfolio: {
-        f1: 'Arquitectura distribuida: Frontend en Next.js 15 integrado con un backend en Python (FastAPI).',
-        f2: 'Ecosistema escalable con soporte multiidioma i18n, tipado estricto con TypeScript y persistencia en Supabase.',
-      },
-    },
   },
   contact: {
     title: 'Contacto',
@@ -485,6 +422,8 @@ export const esTranslations = {
       error_url_required: 'Agrega la URL de tu sitio actual para que pueda revisarlo',
       error_phone_numbers_only: 'Por favor, ingresa solo numeros',
       error_phone_too_short: 'Ingresa mínimo 10 digitos',
+      error_style_other_required: 'Describe el estilo para continuar',
+      error_style_other_long: 'Por favor, no pases de 200 caracteres',
     },
   },
   toast: {
@@ -651,8 +590,11 @@ export const esTranslations = {
           editorial: { title: 'editorial', desc: 'Inspirado en revistas, tipografía fuerte' },
           brutalist: { title: 'Brutalista', desc: 'Audaz, alto contraste, bordes crudos' },
           darkLuxury: { title: 'Lujoso', desc: 'Atmosférico, tonos profundos, acentos dorados' },
-          modern: { title: 'moderno', desc: 'Fulido, futurista, degradados' },
+          modern: { title: 'Moderno', desc: 'Fluido, futurista, degradados' },
+          other: { title: 'Otro', desc: 'Ninguno de estos, cuéntame qué tienes en mente' },
         },
+        otherLabel: 'Describe el estilo que buscas',
+        otherPlaceholder: 'Retro, colores vivos, ilustraciones divertidas...',
       },
       budget: {
         title: '¿Cuál es tu rango de presupuesto?',
@@ -667,7 +609,7 @@ export const esTranslations = {
             medium: 'Tu proyecto tiene un alcance medio',
             advanced: 'Tu proyecto tiene un alcance avanzado',
           },
-          body: 'Por lo que elegiste, proyectos como el tuyo suelen partir desde {{amount}}. Es una referencia, no una cotización: el precio final lo definimos juntos cuando revise tu brief.',
+          body: 'Según lo que elegiste, proyectos como el tuyo suelen partir de {{amount}}. Es una referencia, no una cotización: el precio final depende de la complejidad de tu proyecto y te lo envío cuando revise tu brief.',
           drivers: 'Lo que más influye:',
           designDriver: 'Diseño UI/UX (adicional)',
           rushDriver: 'Entrega urgente',

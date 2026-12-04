@@ -70,7 +70,15 @@ export default function Page() {
       // Audiencia, estilo y diseño
       dataToSend.append('targetAudience', formData.targetAudience);
       dataToSend.append('competitors', formData.competitors || '');
-      dataToSend.append('visualStyle', formData.visualStyle);
+      // 'other' no es un estilo, es una etiqueta de la UI: viaja el texto que
+      // el cliente escribio. El backend imprime el valor tal cual en el correo
+      // y el PDF, asi que no hace falta un campo nuevo ni un cambio alla.
+      dataToSend.append(
+        'visualStyle',
+        formData.visualStyle === 'other'
+          ? (formData.visualStyleOther || '').trim()
+          : formData.visualStyle,
+      );
       dataToSend.append('visualReferences', formData.visualReferences || '');
       dataToSend.append('brandColors', String(formData.brandColors));
       dataToSend.append('brandAssetsReady', String(formData.brandAssetsReady));
@@ -141,9 +149,7 @@ export default function Page() {
 
   // Un title nativo no ocupa espacio ni altera el boton, y el navegador ya lo
   // oculta en tactil, donde no hay puntero que lo invoque.
-  const shortcutTooltip = t(
-    isMac ? 'brief.shortcut.tooltipMac' : 'brief.shortcut.tooltipOther',
-  );
+  const shortcutTooltip = t(isMac ? 'brief.shortcut.tooltipMac' : 'brief.shortcut.tooltipOther');
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
