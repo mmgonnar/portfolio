@@ -590,7 +590,7 @@ export const esTranslations = {
           editorial: { title: 'editorial', desc: 'Inspirado en revistas, tipografía fuerte' },
           brutalist: { title: 'Brutalista', desc: 'Audaz, alto contraste, bordes crudos' },
           darkLuxury: { title: 'Lujoso', desc: 'Atmosférico, tonos profundos, acentos dorados' },
-          modern: { title: 'moderno', desc: 'Fulido, futurista, degradados' },
+          modern: { title: 'Moderno', desc: 'Fluido, futurista, degradados' },
           other: { title: 'Otro', desc: 'Ninguno de estos, cuéntame qué tienes en mente' },
         },
         otherLabel: 'Describe el estilo que buscas',
