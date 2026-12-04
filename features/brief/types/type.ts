@@ -24,7 +24,7 @@ export type FeatureKey =
  */
 export type DesignStatus = '' | 'ready' | 'brand_kit' | 'none';
 
-export type BudgetKey = 'r1' | 'r2' | 'r3' | 'r4' | '';
+export type BudgetKey = 'r1' | 'r2' | 'r3' | 'r4' | 'r5' | '';
 
 export type TimelineKey = 'asap' | 'one_month' | 'two_three_months' | 'flexible' | '';
 
