@@ -36,6 +36,24 @@ export const DESIGN_QUOTE_WEIGHT = 2;
 
 const LEVEL_THRESHOLDS = { basic: 4, medium: 9 } as const;
 
+/**
+ * El piso del alcance segun el tipo de proyecto. Solo una landing puede salir
+ * basica: un sitio, un rediseno o un proyecto a medida arrancan en medio
+ * aunque pesen poco, y una app o un panel arrancan en avanzado. El peso sigue
+ * pudiendo subir el nivel, nunca bajarlo de aqui.
+ */
+export const PROJECT_TYPE_MIN_LEVEL: Record<Exclude<ProjectType, ''>, ScopeLevel> = {
+  landing: 'basic',
+  website: 'medium',
+  redesign: 'medium',
+  other: 'medium',
+  web_app: 'advanced',
+  dashboard: 'advanced',
+};
+
+/** De menor a mayor, para poder comparar dos niveles. */
+const LEVEL_ORDER: ScopeLevel[] = ['basic', 'medium', 'advanced'];
+
 /** Dónde arranca el slider según el alcance. Los rangos nunca se ocultan. */
 export const LEVEL_FLOOR: Record<ScopeLevel, BudgetKey> = {
   basic: 'r1',
@@ -146,9 +164,21 @@ export const getScopeDrivers = (
   ];
 };
 
+/**
+ * El nivel es el mayor de los dos: el que da el peso y el piso del tipo de
+ * proyecto. El peso que devuelve es el mismo de siempre, el piso no lo toca.
+ */
 export const getScope = (formData: ScopeInput) => {
   const weight = getScopeWeight(formData);
-  return { weight, level: getScopeLevel(weight) };
+  const byWeight = getScopeLevel(weight);
+
+  // Sin tipo elegido todavia no hay piso que aplicar: manda el peso.
+  if (formData.projectType === '') return { weight, level: byWeight };
+
+  const floor = PROJECT_TYPE_MIN_LEVEL[formData.projectType];
+  const level = LEVEL_ORDER.indexOf(floor) > LEVEL_ORDER.indexOf(byWeight) ? floor : byWeight;
+
+  return { weight, level };
 };
 
 /**
